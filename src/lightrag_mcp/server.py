@@ -1,4 +1,4 @@
-"""LightRAG MCP Server with streamable-http transport."""
+"""LightRAG MCP Server with stdio transport."""
 
 import contextlib
 import logging
@@ -650,10 +650,10 @@ async def check_lightrag_health(
 
 def main():
     """Run the MCP server."""
-    logger.info(f"Starting LightRAG MCP Server on {settings.host}:{settings.port}")
+    logger.info("Starting LightRAG MCP Server (stdio transport)")
 
-    # Use FastMCP's built-in run() with streamable-http transport
-    mcp.run(transport="streamable-http")
+    # Use FastMCP's built-in run() with stdio transport
+    mcp.run(transport="stdio")
 
 
 if __name__ == "__main__":
