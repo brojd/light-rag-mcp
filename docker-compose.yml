@@ -1,5 +1,5 @@
 services:
-  lightrag-mcp:
+  light-rag-mcp:
     build: .
     ports:
       - "8080:8080"

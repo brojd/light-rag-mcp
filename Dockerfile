@@ -42,4 +42,4 @@ HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
     CMD curl -f http://localhost:8080${LIGHTRAG_MCP_PATH} || exit 1
 
 # Run server
-CMD ["python", "-m", "lightrag_mcp.server"]
+CMD ["python", "-m", "light_rag_mcp.server"]

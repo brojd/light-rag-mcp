@@ -17,14 +17,14 @@ A Model Context Protocol (MCP) server for [LightRAG](https://github.com/HKUDS/Li
 
 ```bash
 # Clone the repository
-git clone https://github.com/brojd/lightrag-mcp.git
-cd lightrag-mcp
+git clone https://github.com/archestra-ai/archestra.git
+cd platform/mcp-servers/light-rag-mcp
 
 # Run with Docker (minimal - just needs LLM API key)
 docker run -d -p 8080:8080 \
   -e LIGHTRAG_LLM_API_KEY=sk-your-openai-key \
   -v lightrag-data:/app/data \
-  brojd/lightrag-mcp:latest
+  archestra/light-rag-mcp:latest
 
 # MCP server available at http://localhost:8080/mcp
 ```
@@ -131,7 +131,7 @@ See `.env.example` for complete configuration options.
 docker run -d -p 8080:8080 \
   -e LIGHTRAG_LLM_API_KEY=sk-xxx \
   -v lightrag-data:/app/data \
-  brojd/lightrag-mcp:latest
+  archestra/light-rag-mcp:latest
 ```
 
 ### With Anthropic LLM + OpenAI Embeddings
@@ -144,7 +144,7 @@ docker run -d -p 8080:8080 \
   -e LIGHTRAG_EMBEDDING_PROVIDER=openai \
   -e LIGHTRAG_EMBEDDING_API_KEY=sk-xxx \
   -v lightrag-data:/app/data \
-  brojd/lightrag-mcp:latest
+  archestra/light-rag-mcp:latest
 ```
 
 ### With Google Gemini
@@ -157,7 +157,7 @@ docker run -d -p 8080:8080 \
   -e LIGHTRAG_EMBEDDING_PROVIDER=gemini \
   -e LIGHTRAG_EMBEDDING_MODEL=text-embedding-004 \
   -v lightrag-data:/app/data \
-  brojd/lightrag-mcp:latest
+  archestra/light-rag-mcp:latest
 ```
 
 ### With External Neo4j + Qdrant
@@ -168,7 +168,7 @@ docker run -d -p 8080:8080 \
   -e LIGHTRAG_NEO4J_PASSWORD=password \
   -e LIGHTRAG_QDRANT_URL=http://qdrant:6333 \
   -e LIGHTRAG_LLM_API_KEY=sk-xxx \
-  brojd/lightrag-mcp:latest
+  archestra/light-rag-mcp:latest
 ```
 
 ## Archestra Integration
@@ -178,8 +178,7 @@ Install as a local MCP server in Archestra:
 1. Go to **MCP Catalog** in Archestra
 2. Add a new **Local Server**
 3. Configure:
-   - **Docker Image**: `brojd/lightrag-mcp:latest`
-   - **Transport**: `streamable-http`
+   - **Docker Image**: `archestra/light-rag-mcp:latest`
    - **Port**: `8080`
    - **Path**: `/mcp`
 4. Set environment variables for your LLM provider and storage
@@ -191,7 +190,7 @@ Install as a local MCP server in Archestra:
 pip install -e ".[dev]"
 
 # Run locally
-python -m lightrag_mcp.server
+python -m light_rag_mcp.server
 
 # Run tests
 pytest
@@ -204,11 +203,11 @@ ruff check src/
 
 ```bash
 # Build
-docker build -t lightrag-mcp:latest .
+docker build -t light-rag-mcp:latest .
 
 # Push to Docker Hub
-docker tag lightrag-mcp:latest brojd/lightrag-mcp:latest
-docker push brojd/lightrag-mcp:latest
+docker tag light-rag-mcp:latest archestra/light-rag-mcp:latest
+docker push archestra/light-rag-mcp:latest
 ```
 
 ## License
